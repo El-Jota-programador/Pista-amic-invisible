@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amic invisible</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+
+  /* Fondo detrás de la tarjeta */
+  background: url('images.jpeg') center/cover no-repeat;
+}
+
+/* Tarjeta con fondo blanco semiopaco */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  width: 340px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Estilo de input y enfoque */
+input:focus {
+  outline: none;
+  border-color: #7a1f2b;
+  box-shadow: 0 0 0 2px rgba(122,31,43,0.3);
+}
+
+/* Notas animadas */
+.note {
+  position: absolute;
+  font-size: 1.2rem;
+  color: #7a1f2b;
+  animation: floatNote 3s linear forwards;
+}
+
+@keyframes floatNote {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-200px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h2 id="title" class="text-xl font-semibold mb-4 relative z-10">Amic invisible</h2>
+  <p id="prompt" class="relative z-10">Escriu el teu nom i 1r cognom</p>
+  <input id="name" placeholder="Nom" class="border p-2 w-full rounded mb-4 relative z-10">
+  <button style="background-color: #7a1f2b" id="checkBtn" class="text-white p-2 w-full rounded hover:bg-red-800 relative z-10">Comprovar</button>
+  <p id="aviso" class="mt-2 text-red-600 relative z-10"></p>
+</div>
+
+<script>
+function createNote() {
+  const note = document.createElement('div');
+  note.textContent = "♪";
+  note.className = "note";
+  note.style.left = Math.random() * 90 + "%";
+  note.style.top = "80%";
+  document.querySelector('.card').appendChild(note);
+  note.addEventListener('animationend', () => note.remove());
+}
+
+document.getElementById('checkBtn').addEventListener('click', function() {
+  const input = document.getElementById("name");
+  const n = input.value.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .trim();
+  const target = "anna carrasco";
+  const aviso = document.getElementById('aviso');
+
+  if (!n) {
+    aviso.textContent = "Sisplau, introdueix el teu nom";
+    return;
+  } else {
+    aviso.textContent = "";
+  }
+
+  // Ocultar elementos de entrada
+  document.getElementById('title').style.display = 'none';
+  document.getElementById('prompt').style.display = 'none';
+  input.style.display = 'none';
+  this.style.display = 'none';
+  aviso.style.display = 'none';
+
+  // Crear elementos de resultado
+  const resultEl = document.createElement('h1');
+  resultEl.style.fontSize = '3rem';
+  resultEl.style.fontWeight = 'bold';
+  resultEl.style.marginTop = '1rem';
+  resultEl.style.color = n === target ? '#00d612' : '#ff0000';
+  resultEl.textContent = n === target ? "🎉 Sí, es teu." : "No és teu.";
+
+  const mensajeEl = document.createElement('p');
+  mensajeEl.style.fontSize = '1rem';
+  mensajeEl.style.marginTop = '0.5rem';
+  mensajeEl.textContent = n === target ? "Obre'l" : "Ja arribarà (si no te l'han donat ja) 🙂";
+
+  const card = document.querySelector('.card');
+  card.appendChild(resultEl);
+  card.appendChild(mensajeEl);
+
+  // Animación de notas si acierta
+  if (n === target) {
+    for (let i = 0; i < 10; i++) {
+      setTimeout(createNote, i * 300);
+    }
+  }
+});
+</script>
+</body>
+</html>
